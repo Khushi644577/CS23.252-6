@@ -1,0 +1,171 @@
+import java.util.Scanner;
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
+ */
+
+/**
+ *
+ * @author Shanvi and Gyan
+ */
+class MatrixOperations {
+    int rows, cols;
+    int[][] matrix;
+
+    // Constructor
+    MatrixOperations(int r, int c) {
+        rows = r;
+        cols = c;
+        matrix = new int[rows][cols];
+    }
+
+    // Input
+    void input(Scanner sc) {
+        System.out.println("Enter matrix elements:");
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                matrix[i][j] = sc.nextInt();
+            }
+        }
+    }
+     // Display
+    void display() {
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                System.out.print(matrix[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+// Transpose
+    MatrixOperations transpose() {
+        MatrixOperations t = new MatrixOperations(cols, rows);
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                t.matrix[j][i] = matrix[i][j];
+            }
+        }
+        return t;
+    }
+     // Addition
+    MatrixOperations add(MatrixOperations m) {
+        MatrixOperations result = new MatrixOperations(rows, cols);
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                result.matrix[i][j] = this.matrix[i][j] + m.matrix[i][j];
+            }
+        }
+        return result;
+    }
+
+    // Multiplication
+    MatrixOperations multiply(MatrixOperations m) {
+        MatrixOperations result = new MatrixOperations(rows, m.cols);
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < m.cols; j++) {
+                for (int k = 0; k < cols; k++) {
+                    result.matrix[i][j] += this.matrix[i][k] * m.matrix[k][j];
+                }
+            }
+        }
+        return result;
+    }
+      // Row sum
+    void sumRows() {
+        for (int i = 0; i < rows; i++) {
+            int sum = 0;
+            for (int j = 0; j < cols; j++) {
+                sum += matrix[i][j];
+            }
+            System.out.println("Row " + i + " sum = " + sum);
+        }
+    }
+
+    // Column sum
+    void sumCols() {
+        for (int j = 0; j < cols; j++) {
+            int sum = 0;
+            for (int i = 0; i < rows; i++) {
+                sum += matrix[i][j];
+            }
+            System.out.println("Column " + j + " sum = " + sum);
+        }
+    }
+    // Diagonal sum
+    void sumDiagonals() {
+        if (rows != cols) {
+            System.out.println("Not a square matrix");
+            return;
+        }
+
+        int primary = 0, secondary = 0;
+        for (int i = 0; i < rows; i++) {
+            primary += matrix[i][i];
+            secondary += matrix[i][rows - i - 1];
+        }
+
+        System.out.println("Primary diagonal sum = " + primary);
+        System.out.println("Secondary diagonal sum = " + secondary);
+    }
+}
+
+public class Shan10 {
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String[] args) {
+        
+        // TODO code application logic here
+         Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter rows and columns: ");
+        int r = sc.nextInt();
+        int c = sc.nextInt();
+
+        MatrixOperations m1 = new MatrixOperations(r, c);
+        m1.input(sc);
+
+        System.out.println("\nMatrix:");
+        m1.display();
+
+        // Transpose
+        System.out.println("\nTranspose:");
+        MatrixOperations t = m1.transpose();
+        t.display();
+
+        // Row & Column sum
+        System.out.println("\nRow sums:");
+        m1.sumRows();
+
+        System.out.println("\nColumn sums:");
+        m1.sumCols();
+
+        // Diagonal sum
+        System.out.println("\nDiagonal sums:");
+        m1.sumDiagonals();
+
+        // Addition
+        System.out.println("\nEnter second matrix for addition:");
+        MatrixOperations m2 = new MatrixOperations(r, c);
+        m2.input(sc);
+        
+        MatrixOperations add = m1.add(m2);
+        System.out.println("\nAddition Result:");
+        add.display();
+        
+         // Multiplication
+        System.out.println("\nEnter columns for second matrix for multiplication:");
+        int c2 = sc.nextInt();
+        
+        MatrixOperations m3 = new MatrixOperations(c, c2);
+        m3.input(sc);
+        
+          MatrixOperations mul = m1.multiply(m3);
+        System.out.println("\nMultiplication Result:");
+        mul.display();
+
+
+    }
+    
+}
